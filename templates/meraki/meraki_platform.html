@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block sidebar %}
+<h3>Meraki Platform</h3>
+{% endblock %}
+
+{% block content %}
+<div class="card-container">
+    {% include "meraki/get_scripts_card.html" %}
+    {% include "meraki/put_scripts_card.html" %}
+    {% include "meraki/set_scripts_card.html" %}
+</div>
+{% endblock %}

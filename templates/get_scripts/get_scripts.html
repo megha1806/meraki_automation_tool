@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block sidebar %}
+GET Scripts
+{% endblock %}
+
+{% block content %}
+
+<div class="card-container">
+    {% include "get_scripts/get_ssid.html" %}
+    {% include "get_scripts/get_device.html" %}
+    {% include "get_scripts/get_rf_profile.html" %}
+</div>
+
+{% endblock %}

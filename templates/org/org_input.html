@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block sidebar %}
+ORG
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+input{
+    padding:8px;
+    margin-left:10px;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    background: green;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+
+label
+{
+    color: white;
+}
+</style>
+
+<form method="POST" action="/download_excel">
+
+<label>ORG ID :</label>
+
+<input type="text" name="org_id">
+
+<br><br>
+
+<button type="submit">
+Download Excel
+</button>
+
+</form>
+
+{% endblock %}

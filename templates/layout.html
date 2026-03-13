@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Meraki Portal</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin:0;
+}
+
+/* HEADER */
+.header {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:white;
+    color:#1e3c72;
+    padding:12px 25px;
+    position:relative;
+    border-bottom:1px solid #ddd;
+}
+
+.header img {
+    position:absolute;
+    left:20px;
+    height:40px;
+}
+
+.header h2 {
+    margin:0;
+    font-weight:600;
+}
+
+/* LAYOUT */
+.container {
+    display:flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width:220px;
+    background:white;
+    color:#1e3c72;
+    height:100vh;
+    padding:20px;
+    border-right:1px solid #ddd;
+}
+
+.sidebar a, .sidebar .parent {
+    display:block;
+    color:#1e3c72;
+    text-decoration:none;
+    padding:10px;
+    border-radius:5px;
+    margin-bottom:5px;
+    cursor:pointer;
+}
+
+.sidebar a:hover, .sidebar .parent:hover {
+    background:#e6f0ff;
+}
+
+/* Sub-menu */
+.sub-menu {
+    padding-left:15px;
+    display:none; /* hidden by default */
+    flex-direction:column;
+    margin-bottom:8px;
+}
+
+.sub-menu a {
+    font-size:13px;
+    padding:6px 10px;
+    color:#1e3c72;
+    text-decoration:none;
+}
+
+.sub-menu a:hover {
+    background:#e6f0ff;
+    border-radius:5px;
+}
+
+/* CONTENT AREA */
+.content {
+    flex:1;
+    padding:30px;
+    background:linear-gradient(to bottom,#1e3c72,#2a5298);
+    min-height:100vh;
+}
+
+/* CARDS */
+.card-container {
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.card {
+    width:200px;
+    height:150px;
+    background:white;
+    border:1px solid #e0e0e0;
+    border-radius:8px;
+    padding:15px;
+    position:relative;
+    box-shadow:0 1px 3px rgba(0,0,0,0.08);
+    cursor:pointer;
+}
+
+.card h4 {
+    margin:0;
+    color:#4da6ff;
+    font-weight:normal;
+}
+
+.card p {
+    font-size:13px;
+    color:#444;
+    margin-top:10px;
+}
+
+.card .icon {
+    position:absolute;
+    top:10px;
+    right:10px;
+    width:22px;
+    height:22px;
+}
+
+.card .icon img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <img src="{{ url_for('static', filename='Dover_logo.jpg') }}">
+    <h2>Meraki Automation Tool</h2>
+</div>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <!-- Dashboard -->
+        <div class="parent" onclick="toggleSubMenu('dashboard-sub')">Dashboard ▸</div>
+        <div class="sub-menu" id="dashboard-sub">
+            <a href="/meraki_platform">Meraki</a>
+            <a href="/cisco_platform">Cisco</a>
+        </div>
+
+        <!-- GET Scripts -->
+        <div class="parent" onclick="toggleSubMenu('scripts-sub')">GET Scripts ▸</div>
+        <div class="sub-menu" id="scripts-sub">
+            <a href="/ssid_page">GET SSID Info</a>
+            <a href="/device_page">GET Device Info</a>
+            <a href="/rf_profile_page">GET RF Profile</a>
+        </div>
+
+        <!-- GET SSID Info -->
+        <div class="parent" onclick="toggleSubMenu('ssid-sub')">GET SSID Info ▸</div>
+        <div class="sub-menu" id="ssid-sub">
+            <a href="/org">Organization</a>
+            <a href="/network">Network</a>
+        </div>
+
+        <!-- Organization -->
+        <a href="/org">Organization</a>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</div>
+
+<script>
+function toggleSubMenu(id){
+    const menu = document.getElementById(id);
+    if(menu.style.display === "flex" || menu.style.display === "block"){
+        menu.style.display = "none";
+    } else {
+        menu.style.display = "flex";
+    }
+}
+</script>
+
+</body>
+</html>

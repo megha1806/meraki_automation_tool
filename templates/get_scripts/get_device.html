@@ -1,0 +1,52 @@
+<style>
+.card{
+    width:180px;
+    height:130px;
+    background:white;
+    border:1px solid #e0e0e0;
+    border-radius:8px;
+    padding:12px;
+    position:relative;
+    box-shadow:0 1px 3px rgba(0,0,0,0.08);
+    cursor:pointer;
+}
+
+.card h4{
+    margin:0;
+    color:#4da6ff;
+    font-weight:normal;
+}
+
+.card p{
+    font-size:12px;
+    color:#444;
+    margin-top:8px;
+}
+
+.icon{
+    position:absolute;
+    top:8px;
+    right:8px;
+    width:20px;
+    height:20px;
+}
+
+.icon img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+</style>
+
+<a href="/device_page" style="text-decoration:none;">
+<div class="card">
+
+<div class="icon">
+<img src="{{ url_for('static', filename='device_icon.png') }}">
+</div>
+
+<h4>GET Device Info</h4>
+<p>Fetch device details including model, serial and status.</p>
+
+</div>
+</a>

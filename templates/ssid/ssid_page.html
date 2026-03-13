@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block sidebar %}
+GET SSID Info
+{% endblock %}
+
+{% block content %}
+
+<div class="card-container">
+    {% include "ssid/org.html" %}
+    {% include "ssid/network.html" %}
+</div>
+
+{% endblock %}

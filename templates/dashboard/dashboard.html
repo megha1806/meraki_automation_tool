@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block sidebar %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="card-container">
+
+    {% include "dashboard/meraki_card.html" %}
+    {% include "dashboard/cisco_card.html" %}
+
+</div>
+
+{% endblock %}
