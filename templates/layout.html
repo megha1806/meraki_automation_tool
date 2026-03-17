@@ -1,136 +1,173 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Meraki Portal</title>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Language" content="en">
+<title>Meraki Automation Tool</title>
 <style>
-body {
-    font-family: Arial, sans-serif;
+
+/* BODY */
+body{
+    font-family:Arial, sans-serif;
     margin:0;
 }
 
 /* HEADER */
-.header {
+.header{
+    height:80px;
+    background:linear-gradient(to right,#1e3c72,#2a5298);
     display:flex;
     align-items:center;
-    justify-content:center;
-    background:white;
-    color:#1e3c72;
-    padding:12px 25px;
-    position:relative;
-    border-bottom:1px solid #ddd;
+    justify-content:space-between;
+    padding:0 25px;
 }
-
-.header img {
-    position:absolute;
-    left:20px;
+.title{
+    color:white;
+    font-size:20px;
+    font-weight:600;
+}
+.header img{
     height:40px;
 }
 
-.header h2 {
-    margin:0;
-    font-weight:600;
-}
-
 /* LAYOUT */
-.container {
+.container{
     display:flex;
 }
 
 /* SIDEBAR */
-.sidebar {
-    width:220px;
-    background:white;
-    color:#1e3c72;
+.sidebar{
+    width:300px;
+    background:#e5e4e2; /* light grey */
+    color:black;          /* text black */
     height:100vh;
+    overflow-y:auto;
+    flex-shrink:0;
+}
+.sidebar-header{
     padding:20px;
-    border-right:1px solid #ddd;
+    font-size:18px;
+    font-weight:bold;
+    color:black;
+}
+.search-box{ 
+    padding:1px 20px;
+    margin-right: 5px; 
+}
+.search-box input{
+    width:100%;
+    padding:8px;
+    margin-top: 10px;
+    border:none;
+    border-radius:4px;
 }
 
-.sidebar a, .sidebar .parent {
-    display:block;
-    color:#1e3c72;
-    text-decoration:none;
-    padding:10px;
-    border-radius:5px;
-    margin-bottom:5px;
+/* MENU */
+.menu{
+    margin-top:10px;
+}
+.menu-item{
+    padding:12px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
     cursor:pointer;
+    color:black;       /* text black */
+}
+.menu-item:hover{
+    background:#e5e4e2; /* slightly darker grey on hover */
+}
+.menu-link {
+    text-decoration: none;  /* remove underline */
+    color: black;           /* black text */
+    flex:1;
+}
+.menu-link .method-get {
+    color: #2ecc71;
+    font-weight: bold;
+}
+.menu-link .method-set {
+    color: #f1c40f;
+    font-weight: bold;
+}
+.menu-link .method-put {
+    color: #e74c3c;
+    font-weight: bold;
 }
 
-.sidebar a:hover, .sidebar .parent:hover {
-    background:#e6f0ff;
+/* DROPDOWN ARROW */
+.menu-item span{
+    color:black;        /* arrow black */
+    font-weight:bold;
 }
 
-/* Sub-menu */
-.sub-menu {
-    padding-left:15px;
-    display:none; /* hidden by default */
-    flex-direction:column;
-    margin-bottom:8px;
+/* SUBMENU */
+.sub-menu{
+    display:block; /* expanded by default */
+    background:#d3d3d3;
 }
-
-.sub-menu a {
-    font-size:13px;
-    padding:6px 10px;
-    color:#1e3c72;
+.sub-menu.nested{
+    padding-left:20px;
+}
+.sub-menu a{
+    display:block;
+    padding:10px 40px;
     text-decoration:none;
+    color:black;
+}
+.sub-menu a:hover{
+    background:#b0b0b0; /* slightly darker grey on hover */
 }
 
-.sub-menu a:hover {
-    background:#e6f0ff;
-    border-radius:5px;
-}
+/* FONT SIZE HIERARCHY */
+.menu-level-1{ font-size:16px; font-weight:bold; }
+.menu-level-2{ font-size:15px; font-weight:bold; }
+.menu-level-3{ font-size:15px; font-weight:normal; }
+.menu-level-4{ font-size:14px; font-weight:normal; }
 
-/* CONTENT AREA */
-.content {
+/* CONTENT */
+.content{
     flex:1;
     padding:30px;
-    background:linear-gradient(to bottom,#1e3c72,#2a5298);
-    min-height:100vh;
+    background:#f4f6f9;
 }
 
 /* CARDS */
-.card-container {
+.card-container{
     display:flex;
     flex-wrap:wrap;
-    gap:25px;
+    gap:20px;
 }
-
-.card {
-    width:200px;
+.card{
+    width:250px;
     height:150px;
     background:white;
-    border:1px solid #e0e0e0;
-    border-radius:8px;
-    padding:15px;
-    position:relative;
-    box-shadow:0 1px 3px rgba(0,0,0,0.08);
-    cursor:pointer;
+    border:1px solid #dcdcdc;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
 }
-
-.card h4 {
-    margin:0;
-    color:#4da6ff;
-    font-weight:normal;
+.card h4{
+    margin:0 0 10px 0;
+    color:#2a5298;
 }
-
-.card p {
+.card p{
     font-size:13px;
-    color:#444;
-    margin-top:10px;
+    color:#555;
+}
+.method-get {
+    color: #2ecc71; /* green like Postman GET */
+    font-weight: bold;
 }
 
-.card .icon {
-    position:absolute;
-    top:10px;
-    right:10px;
-    width:22px;
-    height:22px;
+.method-set {
+    color: #f1c40f; /* mustard/yellow */
+    font-weight: bold;
 }
 
-.card .icon img {
-    width:100%;
-    height:100%;
-    object-fit:contain;
+.method-put {
+    color: #e74c3c; /* red like Postman PUT */
+    font-weight: bold;
 }
 </style>
 </head>
@@ -138,58 +175,116 @@ body {
 
 <!-- HEADER -->
 <div class="header">
+    <div class="title">Meraki Automation Tool</div>
     <img src="{{ url_for('static', filename='Dover_logo.jpg') }}">
-    <h2>Meraki Automation Tool</h2>
 </div>
 
+<!-- CONTAINER -->
 <div class="container">
 
-    <!-- SIDEBAR -->
-    <div class="sidebar">
+<!-- SIDEBAR -->
+<div class="sidebar">
 
-        <!-- Dashboard -->
-        <div class="parent" onclick="toggleSubMenu('dashboard-sub')">Dashboard ▸</div>
-        <div class="sub-menu" id="dashboard-sub">
-            <a href="/meraki_platform">Meraki</a>
-            <a href="/cisco_platform">Cisco</a>
+<div class="search-box">
+<input type="text" id="menuSearch" placeholder="Search..." onkeyup="searchMenu()">
+</div>
+
+<div class="menu">
+
+<!-- DASHBOARD -->
+<div class="menu-item menu-level-1">
+    <a href="/" class="menu-link" style="color: black;">🏠 Dashboard</a>
+    <span onclick="toggleMenu('dashboardMenu')">▾</span>
+</div>
+
+<div class="sub-menu" id="dashboardMenu">
+
+    <!-- MERAKI -->
+    <div class="menu-item menu-level-2">
+        <a href="/meraki_platform" class="menu-link">Meraki</a>
+        <span onclick="toggleMenu('merakiMenu')">▾</span>
+    </div>
+    <div class="sub-menu nested" id="merakiMenu">
+
+        <!-- GET SCRIPTS -->
+        <div class="menu-item menu-level-3">
+            <a href="/get_scripts" class="menu-link">🗀 <span class="method-get">GET</span> Scripts</a>
+            <span onclick="toggleMenu('getMenu')">▾</span>
         </div>
 
-        <!-- GET Scripts -->
-        <div class="parent" onclick="toggleSubMenu('scripts-sub')">GET Scripts ▸</div>
-        <div class="sub-menu" id="scripts-sub">
-            <a href="/ssid_page">GET SSID Info</a>
-            <a href="/device_page">GET Device Info</a>
-            <a href="/rf_profile_page">GET RF Profile</a>
+        <div class="sub-menu nested" id="getMenu">
+
+            <!-- GET SSID Info -->
+            <div class="menu-item menu-level-4">
+                <a href="/ssid_page" class="menu-link">🗀 <span class="method-get">GET</span> SSID Info</a>
+                <span onclick="toggleMenu('ssidMenu')">▾</span>
+            </div>
+
+            <div class="sub-menu nested" id="ssidMenu">
+                <a class="menu-level-4" href="#" onclick="loadContent('/org')">Organization</a>
+                <a class="menu-level-4" href="#" onclick="loadContent('/network')">Network</a>
+            </div>
+
+            <a class="menu-level-4" href="#" onclick="loadContent('/device_page')">🗀 <span class="method-get">GET</span> Device Info</a>
+            <a class="menu-level-4" href="#" onclick="loadContent('/rf_profile_page')">🗀 <span class="method-get">GET</span> RF Profile</a>
         </div>
 
-        <!-- GET SSID Info -->
-        <div class="parent" onclick="toggleSubMenu('ssid-sub')">GET SSID Info ▸</div>
-        <div class="sub-menu" id="ssid-sub">
-            <a href="/org">Organization</a>
-            <a href="/network">Network</a>
-        </div>
-
-        <!-- Organization -->
-        <a href="/org">Organization</a>
+        <a class="menu-level-3" href="/set_scripts_page">🗀 <span class="method-set">SET</span> Scripts</a>
+        <a class="menu-level-3" href="/put_scripts_page">🗀 <span class="method-put">PUT</span> Scripts</a>
 
     </div>
 
-    <!-- MAIN CONTENT -->
-    <div class="content">
-        {% block content %}
-        {% endblock %}
-    </div>
+    <!-- CISCO -->
+    <a class="menu-level-2" href="/cisco_platform">Cisco</a>
 
 </div>
 
+</div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+{% block content %}
+<h2>Welcome to Meraki Automation Tool</h2>
+<p>Select a menu item to view content here.</p>
+
+<div class="card-container">
+    <div class="card"><h4>Meraki</h4><p>Manage Meraki SSIDs, devices, and scripts.</p></div>
+    <div class="card"><h4>Cisco</h4><p>Manage Cisco devices and info.</p></div>
+    <div class="card"><h4>GET Scripts</h4><p>Retrieve SSID, Device, RF Profile info.</p></div>
+    <div class="card"><h4>SET Scripts</h4><p>Apply configuration scripts.</p></div>
+    <div class="card"><h4>PUT Scripts</h4><p>Update existing scripts or configs.</p></div>
+</div>
+
+{% endblock %}
+</div>
+
+</div>
+
+<!-- SCRIPT -->
 <script>
-function toggleSubMenu(id){
-    const menu = document.getElementById(id);
-    if(menu.style.display === "flex" || menu.style.display === "block"){
-        menu.style.display = "none";
-    } else {
-        menu.style.display = "flex";
+function toggleMenu(menuId){
+    var menu=document.getElementById(menuId);
+    if(menu.style.display==="none"){
+        menu.style.display="block";
+    } else{
+        menu.style.display="none";
     }
+}
+
+// SEARCH FUNCTION
+function searchMenu(){
+    let input = document.getElementById("menuSearch").value.toLowerCase();
+    let items = document.querySelectorAll(".menu-item, .sub-menu a");
+
+    items.forEach(item=>{
+        let text = item.textContent.toLowerCase();
+        if(text.includes(input)){
+            item.style.display="flex";
+        } else {
+            item.style.display="none";
+        }
+    });
 }
 </script>
 
