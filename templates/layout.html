@@ -39,7 +39,7 @@ body{
 .sidebar{
     width:300px;
     background:#e5e4e2; /* light grey */
-    color:black;          /* text black */
+    color:black;          
     height:100vh;
     overflow-y:auto;
     flex-shrink:0;
@@ -69,17 +69,16 @@ body{
 .menu-item{
     padding:12px 20px;
     display:flex;
-    justify-content:space-between;
     align-items:center;
     cursor:pointer;
-    color:black;       /* text black */
+    color:black;
 }
 .menu-item:hover{
     background:#e5e4e2; /* slightly darker grey on hover */
 }
 .menu-link {
-    text-decoration: none;  /* remove underline */
-    color: black;           /* black text */
+    text-decoration: none;  
+    color: black;           
     flex:1;
 }
 .menu-link .method-get {
@@ -95,10 +94,17 @@ body{
     font-weight: bold;
 }
 
-/* DROPDOWN ARROW */
-.menu-item span{
-    color:black;        /* arrow black */
+/* LEFT ARROW */
+.menu-arrow {
+    display:inline-block;
+    width:20px;        
+    text-align:center;
     font-weight:bold;
+    font-size:16px;    
+    margin-right:8px;  
+    cursor:pointer;
+    color:black;
+    user-select:none;  
 }
 
 /* SUBMENU */
@@ -116,7 +122,7 @@ body{
     color:black;
 }
 .sub-menu a:hover{
-    background:#b0b0b0; /* slightly darker grey on hover */
+    background:#b0b0b0; 
 }
 
 /* FONT SIZE HIERARCHY */
@@ -156,17 +162,15 @@ body{
     color:#555;
 }
 .method-get {
-    color: #2ecc71; /* green like Postman GET */
+    color: #2ecc71; 
     font-weight: bold;
 }
-
 .method-set {
-    color: #f1c40f; /* mustard/yellow */
+    color: #f1c40f; 
     font-weight: bold;
 }
-
 .method-put {
-    color: #e74c3c; /* red like Postman PUT */
+    color: #e74c3c; 
     font-weight: bold;
 }
 </style>
@@ -193,40 +197,30 @@ body{
 
 <!-- DASHBOARD -->
 <div class="menu-item menu-level-1">
-    <a href="/" class="menu-link" style="color: black;">🏠 Dashboard</a>
-    <span onclick="toggleMenu('dashboardMenu')">▾</span>
+    <span class="menu-arrow" onclick="toggleMenu('dashboardMenu')">></span>
+    <a href="/" class="menu-link">🏠 Dashboard</a>
 </div>
 
 <div class="sub-menu" id="dashboardMenu">
 
     <!-- MERAKI -->
     <div class="menu-item menu-level-2">
-        <a href="/meraki_platform" class="menu-link">Meraki</a>
-        <span onclick="toggleMenu('merakiMenu')">▾</span>
+        <span class="menu-arrow" onclick="toggleMenu('merakiMenu')">></span>
+        <a href="/meraki_platform" class="menu-link">MERAKI</a>
     </div>
     <div class="sub-menu nested" id="merakiMenu">
 
         <!-- GET SCRIPTS -->
         <div class="menu-item menu-level-3">
+            <span class="menu-arrow" onclick="toggleMenu('getMenu')">></span>
             <a href="/get_scripts" class="menu-link">🗀 <span class="method-get">GET</span> Scripts</a>
-            <span onclick="toggleMenu('getMenu')">▾</span>
         </div>
 
         <div class="sub-menu nested" id="getMenu">
 
-            <!-- GET SSID Info -->
-            <div class="menu-item menu-level-4">
-                <a href="/ssid_page" class="menu-link">🗀 <span class="method-get">GET</span> SSID Info</a>
-                <span onclick="toggleMenu('ssidMenu')">▾</span>
-            </div>
-
-            <div class="sub-menu nested" id="ssidMenu">
-                <a class="menu-level-4" href="#" onclick="loadContent('/org')">Organization</a>
-                <a class="menu-level-4" href="#" onclick="loadContent('/network')">Network</a>
-            </div>
-
-            <a class="menu-level-4" href="#" onclick="loadContent('/device_page')">🗀 <span class="method-get">GET</span> Device Info</a>
-            <a class="menu-level-4" href="#" onclick="loadContent('/rf_profile_page')">🗀 <span class="method-get">GET</span> RF Profile</a>
+            <a class="menu-level-4" href="/ssid_page" onclick="loadContent('/device_page')" style="color:#1e3c72">🗀 GET SSID Info</a>
+            <a class="menu-level-4" href="#" onclick="loadContent('/device_page')" style="color:#1e3c72">🗀 GET Device Info</a>
+            <a class="menu-level-4" href="#" onclick="loadContent('/rf_profile_page')" style="color:#1e3c72">🗀 GET RF Profile</a>
         </div>
 
         <a class="menu-level-3" href="/set_scripts_page">🗀 <span class="method-set">SET</span> Scripts</a>
@@ -235,7 +229,7 @@ body{
     </div>
 
     <!-- CISCO -->
-    <a class="menu-level-2" href="/cisco_platform">Cisco</a>
+    <a class="menu-level-2" href="/cisco_platform">CISCO</a>
 
 </div>
 

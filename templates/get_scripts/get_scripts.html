@@ -5,11 +5,86 @@ GET Scripts
 {% endblock %}
 
 {% block content %}
+<h2>GET Scripts</h2>
+<p>Select an option below:</p>
 
-<div class="card-container">
-    {% include "get_scripts/get_ssid.html" %}
-    {% include "get_scripts/get_device.html" %}
-    {% include "get_scripts/get_rf_profile.html" %}
+<div class="card-container" style="display:flex; gap:20px; flex-wrap:wrap; margin-top:20px;">
+
+    <a href="/ssid_page" style="text-decoration:none;">
+        <div class="card">
+            <div class="icon">
+                <img src="{{ url_for('static', filename='ssid_icon.png') }}">
+            </div>
+            <h4>GET SSID Info</h4>
+            <p>Retrieve SSID information.</p>
+        </div>
+    </a>
+
+    <a href="/device_page" style="text-decoration:none;">
+        <div class="card">
+            <div class="icon">
+                <img src="{{ url_for('static', filename='device_icon.png') }}">
+            </div>
+            <h4>GET Device Info</h4>
+            <p>Retrieve device information.</p>
+        </div>
+    </a>
+
+    <a href="/rf_profile_page" style="text-decoration:none;">
+        <div class="card">
+            <div class="icon">
+                <img src="{{ url_for('static', filename='rf_icon.png') }}">
+            </div>
+            <h4>GET RF Profile Info</h4>
+            <p>Retrieve RF Profile information.</p>
+        </div>
+    </a>
+
 </div>
+
+<style>
+.card{
+    width:200px;
+    height:150px;
+    background:white;
+    border:1px solid #e0e0e0;
+    border-radius:8px;
+    padding:15px;
+    position:relative;
+    box-shadow:0 1px 3px rgba(0,0,0,0.08);
+    cursor:pointer;
+    transition: transform 0.2s;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+}
+
+.card h4{
+    margin:0;
+    color:#4da6ff;
+    font-weight:normal;
+}
+
+.card p{
+    font-size:13px;
+    color:#444;
+    margin-top:10px;
+}
+
+.icon{
+    position:absolute;
+    top:10px;
+    right:10px;
+    width:24px;
+    height:24px;
+}
+
+.icon img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+</style>
 
 {% endblock %}

@@ -1,52 +1,195 @@
+{% extends "layout.html" %}
+
+{% block sidebar %}
+GET SSID Info
+{% endblock %}
+
+{% block content %}
+<h2>GET SSID Info</h2>
+<p>Select the type of SSID information you want to retrieve:</p>
+
+<div class="card-container" style="display:flex; gap:20px; flex-wrap:wrap; margin-top:20px;">
+
+    <div class="card" onclick="showForm('all')">
+        <div class="icon">
+            <img src="{{ url_for('static', filename='all_icon.png') }}">
+        </div>
+        <h4>All</h4>
+        <p>Get all SSID INFO</p>
+    </div>
+
+    <div class="card" onclick="showForm('organization')">
+        <div class="icon">
+            <img src="{{ url_for('static', filename='organization_icon.png') }}">
+        </div>
+        <h4>Organization</h4>
+        <p>Get per organization SSID INFO</p>
+    </div>
+
+    <div class="card" onclick="showForm('network')">
+        <div class="icon">
+            <img src="{{ url_for('static', filename='network_icon.png') }}">
+        </div>
+        <h4>Network</h4>
+        <p>Get per network SSID INFO</p>
+    </div>
+
+</div>
+
+<div id="formArea" style="margin-top:20px;"></div>
+<div id="preview" style="margin-top:20px;"></div>
+
+<script>
+let latestType = '';
+let latestData = [];
+
+function showForm(type){
+    latestType = type;
+    let html = '';
+    if(type === 'all'){
+        html = `<label>API Key:</label><br>
+                <input type="text" id="apiKey" placeholder="Enter API Key" style="width:300px;"><br><br>`;
+    } else if(type === 'organization'){
+        html = `<label>API Key:</label><br>
+                <input type="text" id="apiKey" placeholder="Enter API Key" style="width:300px;"><br><br>
+                <label>Organization ID:</label><br>
+                <input type="text" id="orgId" placeholder="Enter Org ID" style="width:300px;"><br><br>`;
+    } else if(type === 'network'){
+        html = `<label>API Key:</label><br>
+                <input type="text" id="apiKey" placeholder="Enter API Key" style="width:300px;"><br><br>
+                <label>Network ID:</label><br>
+                <input type="text" id="networkId" placeholder="Enter Network ID" style="width:300px;"><br><br>`;
+    }
+
+    html += `<button class="blue-btn" onclick="previewFile()">Preview</button>
+            <button class="blue-btn" onclick="displaySSID()">Display</button>
+            <button class="blue-btn" onclick="downloadExcel()">Download Excel</button>
+            <div id="loading" style="color:green; display:none; margin-top:10px;">Loading... Please wait.</div>`;
+
+    document.getElementById('formArea').innerHTML = html;
+    document.getElementById('preview').innerHTML = '';
+}
+
+// Display, Download, and Preview functions same as your original code
+// ---------------- DISPLAY ----------------
+function displaySSID(){
+    const apiKey = document.getElementById("apiKey")?.value || '';
+    const orgId = document.getElementById("orgId")?.value || null;
+    const networkId = document.getElementById("networkId")?.value || null;
+
+    if(!apiKey){ alert("API Key is required!"); return; }
+
+    document.getElementById("loading").style.display = "block";
+    document.getElementById("preview").innerHTML = '';
+
+    fetch("/get_ssid_data", {
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ api_key: apiKey, type: latestType, org_id: orgId, network_id: networkId })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("loading").style.display = "none";
+        if(data.error){ document.getElementById("preview").innerHTML = `<p style="color:red;">Error: ${data.error}</p>`; return; }
+        latestData = data;
+        if(!data.length){ document.getElementById("preview").innerHTML = `<p>No data found</p>`; return; }
+        let html = "<h3>Full SSID Data</h3><table border='1' style='border-collapse: collapse; width:100%;'><tr>";
+        Object.keys(data[0]).forEach(key => { html += `<th style='padding:5px; background:#2a5298; color:white;'>${key}</th>`; });
+        html += "</tr>";
+        data.forEach(row => {
+            html += "<tr>";
+            Object.values(row).forEach(val => { html += `<td style='padding:5px;'>${val}</td>`; });
+            html += "</tr>";
+        });
+        html += "</table>";
+        document.getElementById("preview").innerHTML = html;
+    })
+    .catch(err => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("preview").innerHTML = `<p style="color:red;">Error fetching data: ${err}</p>`;
+    });
+}
+
+// ---------------- DOWNLOAD EXCEL ----------------
+function downloadExcel(){
+    if(!latestData.length){ alert("No data to download! Please display first."); return; }
+    const apiKey = document.getElementById("apiKey")?.value || '';
+    const orgId = document.getElementById("orgId")?.value || null;
+    const networkId = document.getElementById("networkId")?.value || null;
+    fetch("/download_ssid_excel", {
+        method:"POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ api_key: apiKey, type: latestType, org_id: orgId, network_id: networkId })
+    })
+    .then(res => res.blob())
+    .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "meraki_ssid_info.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    })
+    .catch(err => {
+        document.getElementById("preview").innerHTML = `<p style="color:red;">Error downloading CSV: ${err}</p>`;
+    });
+}
+
+// ---------------- PREVIEW FILE ----------------
+function previewFile(){
+    document.getElementById("loading").style.display = "block";
+    fetch("/preview_get_ssid")
+    .then(res => {
+        if(!res.ok) throw new Error("Failed to fetch file");
+        return res.text();
+    })
+    .then(text => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("preview").innerHTML = `<h3>Preview get_ssid.py</h3>
+                                                       <pre style="background:#f4f4f4; padding:10px; border:1px solid #ccc; overflow:auto;">${text}</pre>`;
+    })
+    .catch(err => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("preview").innerHTML = `<p style="color:red;">Error fetching file: ${err}</p>`;
+    });
+}
+</script>
+
 <style>
 .card{
-    width:180px;
-    height:130px;
+    width:200px;
+    height:150px;
     background:white;
     border:1px solid #e0e0e0;
     border-radius:8px;
-    padding:12px;
+    padding:15px;
     position:relative;
     box-shadow:0 1px 3px rgba(0,0,0,0.08);
     cursor:pointer;
+    transition: transform 0.2s;
+    text-align:center;
+}
+.card:hover{ transform: translateY(-5px); }
+.card h4{ margin:0; color:#4da6ff; font-weight:normal; }
+.card p{ font-size:13px; color:#444; margin-top:10px; }
+.icon{ position:absolute; top:10px; right:10px; width:24px; height:24px; }
+.icon img{ width:100%; height:100%; object-fit:contain; }
+.blue-btn {
+    background-color:#1e3c72; /* nice Meraki-style blue */
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    margin-right: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
 }
 
-.card h4{
-    margin:0;
-    color:#4da6ff;
-    font-weight:normal;
-}
-
-.card p{
-    font-size:12px;
-    color:#444;
-    margin-top:8px;
-}
-
-.icon{
-    position:absolute;
-    top:8px;
-    right:8px;
-    width:20px;
-    height:20px;
-}
-
-.icon img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
+.blue-btn:hover {
+    background-color: #357acc; /* slightly darker on hover */
 }
 </style>
 
-<a href="/ssid_page" style="text-decoration:none;">
-<div class="card">
-
-<div class="icon">
-<img src="{{ url_for('static', filename='ssid_icon.png') }}">
-</div>
-
-<h4>GET SSID Info</h4>
-<p>Retrieve SSID configuration and settings from Meraki networks.</p>
-
-</div>
-</a>
+{% endblock %}
