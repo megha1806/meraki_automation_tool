@@ -6,7 +6,7 @@ GET SSID Info
 
 {% block content %}
 <h2>GET SSID Info</h2>
-<p>Select the type of SSID information you want to retrieve:</p>
+<p>This Python script retrieves SSID information, including radius server details, from all networks across all organizations accessible via your Meraki API key. The collected data is saved into a CSV file for easy review and analysis.</p>
 
 <div class="card-container" style="display:flex; gap:20px; flex-wrap:wrap; margin-top:20px;">
 
@@ -48,17 +48,17 @@ function showForm(type){
     let html = '';
     if(type === 'all'){
         html = `<label>API Key:</label><br>
-                <input type="text" id="apiKey" placeholder="Enter API Key" style="width:300px;"><br><br>`;
+                <input type="password" id="apiKey" placeholder="Enter API Key" autocomplete="off" style="width:300px;"><br><br>`;
     } else if(type === 'organization'){
         html = `<label>API Key:</label><br>
-                <input type="text" id="apiKey" placeholder="Enter API Key" style="width:300px;"><br><br>
+                <input type="password" id="apiKey" placeholder="Enter API Key" autocomplete="off" style="width:300px;"><br><br>
                 <label>Organization ID:</label><br>
-                <input type="text" id="orgId" placeholder="Enter Org ID" style="width:300px;"><br><br>`;
+                <input type="password" id="orgId" placeholder="Enter Org ID" autocomplete="off" style="width:300px;"><br><br>`;
     } else if(type === 'network'){
         html = `<label>API Key:</label><br>
-                <input type="text" id="apiKey" placeholder="Enter API Key" style="width:300px;"><br><br>
+                <input type="password" id="apiKey" placeholder="Enter API Key" autocomplete="off" style="width:300px;"><br><br>
                 <label>Network ID:</label><br>
-                <input type="text" id="networkId" placeholder="Enter Network ID" style="width:300px;"><br><br>`;
+                <input type="password" id="networkId" placeholder="Enter Network ID" autocomplete="off" style="width:300px;"><br><br>`;
     }
 
     html += `<button class="blue-btn" onclick="previewFile()">Preview</button>

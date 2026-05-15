@@ -37,7 +37,7 @@ body{
 
 /* SIDEBAR */
 .sidebar{
-    width:300px;
+    width:350px;
     background:#e5e4e2; /* light grey */
     color:black;          
     height:100vh;
@@ -179,7 +179,7 @@ body{
 
 <!-- HEADER -->
 <div class="header">
-    <div class="title">Meraki Automation Tool</div>
+    <div class="title">Network Automation Tool</div>
     <img src="{{ url_for('static', filename='Dover_logo.jpg') }}">
 </div>
 
@@ -211,21 +211,28 @@ body{
     <div class="sub-menu nested" id="merakiMenu">
 
         <!-- GET SCRIPTS -->
+         {% if role in ['ADMIN', 'HCL_USER'] %}
         <div class="menu-item menu-level-3">
             <span class="menu-arrow" onclick="toggleMenu('getMenu')">></span>
             <a href="/get_scripts" class="menu-link">🗀 <span class="method-get">GET</span> Scripts</a>
         </div>
-
+        {% endif %}
         <div class="sub-menu nested" id="getMenu">
 
-            <a class="menu-level-4" href="/ssid_page" onclick="loadContent('/device_page')" style="color:#1e3c72">🗀 GET SSID Info</a>
-            <a class="menu-level-4" href="#" onclick="loadContent('/device_page')" style="color:#1e3c72">🗀 GET Device Info</a>
-            <a class="menu-level-4" href="#" onclick="loadContent('/rf_profile_page')" style="color:#1e3c72">🗀 GET RF Profile</a>
+            <a class="menu-level-4" href="/ssid_page" onclick="loadContent('/ssid_page')" style="color:#1e3c72">🗀 GET SSID INFO</a>
+            <a class="menu-level-4" href="/get_all_page" style="color:#1e3c72">🗀 GET ALL INFO</a>            
+            <a class="menu-level-4" href="/get_all_client_count_page" style="color:#1e3c72">🗀 GET ALL SSID CLIENT COUNT</a>    
+            <a class="menu-level-4" href="/get_ap_ip_type_page" style="color:#1e3c72">🗀 GET ALL AP IP TYPE</a>
+            <a class="menu-level-4" href="/get_all_ap_info_page" style="color:#1e3c72">🗀 GET ALL AP INFO</a>
+            <a class="menu-level-4" href="/get_all_device_dns_page" style="color:#1e3c72">🗀 GET ALL DEVICE DNS INFO</a>
+            <a class="menu-level-4" href="/get_all_mg_cellular_info_page" style="color:#1e3c72">🗀 GET ALL MG CELLULAR INFO</a>
+            <a class="menu-level-4" href="/get_all_org_info_page" style="color:#1e3c72">🗀 GET ALL ORG INFO</a>
+            <a class="menu-level-4" href="/get_all_org_snmp_page" style="color:#1e3c72">🗀 GET ALL ORG SNMP INFO</a>
         </div>
-
+        {% if role|upper == 'ADMIN' %}
         <a class="menu-level-3" href="/set_scripts_page">🗀 <span class="method-set">SET</span> Scripts</a>
         <a class="menu-level-3" href="/put_scripts_page">🗀 <span class="method-put">PUT</span> Scripts</a>
-
+        {% endif %}
     </div>
 
     <!-- CISCO -->
@@ -257,6 +264,8 @@ body{
 
 <!-- SCRIPT -->
 <script>
+const USER_ROLE = "{{ role }}";
+
 function toggleMenu(menuId){
     var menu=document.getElementById(menuId);
     if(menu.style.display==="none"){

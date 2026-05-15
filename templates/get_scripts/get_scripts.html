@@ -10,33 +10,84 @@ GET Scripts
 
 <div class="card-container" style="display:flex; gap:20px; flex-wrap:wrap; margin-top:20px;">
 
+    <!-- GET SSID Info -->
     <a href="/ssid_page" style="text-decoration:none;">
         <div class="card">
-            <div class="icon">
-                <img src="{{ url_for('static', filename='ssid_icon.png') }}">
-            </div>
+            <div class="icon"><img src="{{ url_for('static', filename='ssid_icon.png') }}"></div>
             <h4>GET SSID Info</h4>
             <p>Retrieve SSID information.</p>
         </div>
     </a>
 
-    <a href="/device_page" style="text-decoration:none;">
+    <!-- GET ALL Info -->
+    <a href="/get_all_info_page" style="text-decoration:none;">
         <div class="card">
-            <div class="icon">
-                <img src="{{ url_for('static', filename='device_icon.png') }}">
-            </div>
-            <h4>GET Device Info</h4>
-            <p>Retrieve device information.</p>
+            <div class="icon"><img src="{{ url_for('static', filename='all_info_icon.png') }}"></div>
+            <h4>GET ALL Info</h4>
+            <p>Retrieve all dashboard info.</p>
         </div>
     </a>
 
-    <a href="/rf_profile_page" style="text-decoration:none;">
+    <!-- GET ALL SSID Client Count -->
+    <a href="/get_all_ssid_client_count_page" style="text-decoration:none;">
         <div class="card">
-            <div class="icon">
-                <img src="{{ url_for('static', filename='rf_icon.png') }}">
-            </div>
-            <h4>GET RF Profile Info</h4>
-            <p>Retrieve RF Profile information.</p>
+            <div class="icon"><img src="{{ url_for('static', filename='client_icon.png') }}"></div>
+            <h4>GET ALL SSID Client Count</h4>
+            <p>Retrieve SSID client counts.</p>
+        </div>
+    </a>
+
+    <!-- GET ALL AP IP TYPE -->
+    <a href="/get_all_ap_ip_type_page" style="text-decoration:none;">
+        <div class="card">
+            <div class="icon"><img src="{{ url_for('static', filename='ap_ip_icon.png') }}"></div>
+            <h4>GET ALL AP IP TYPE</h4>
+            <p>Retrieve AP IP type information.</p>
+        </div>
+    </a>
+
+    <!-- GET ALL AP INFO -->
+    <a href="/get_all_ap_info_page" style="text-decoration:none;">
+        <div class="card">
+            <div class="icon"><img src="{{ url_for('static', filename='ap_info_icon.png') }}"></div>
+            <h4>GET ALL AP INFO</h4>
+            <p>Retrieve AP details and info.</p>
+        </div>
+    </a>
+
+    <!-- GET ALL DEVICE DNS INFO -->
+    <a href="/get_all_device_dns_info_page" style="text-decoration:none;">
+        <div class="card">
+            <div class="icon"><img src="{{ url_for('static', filename='dns_icon.png') }}"></div>
+            <h4>GET ALL DEVICE DNS INFO</h4>
+            <p>Retrieve device DNS info.</p>
+        </div>
+    </a>
+
+    <!-- GET ALL MG CELLULAR INFO -->
+    <a href="/get_all_mg_cellular_info_page" style="text-decoration:none;">
+        <div class="card">
+            <div class="icon"><img src="{{ url_for('static', filename='mg_cell_icon.png') }}"></div>
+            <h4>GET ALL MG CELLULAR INFO</h4>
+            <p>Retrieve MG cellular info.</p>
+        </div>
+    </a>
+
+    <!-- GET ALL ORG INFO -->
+    <a href="/get_all_org_info_page" style="text-decoration:none;">
+        <div class="card">
+            <div class="icon"><img src="{{ url_for('static', filename='org_icon.png') }}"></div>
+            <h4>GET ALL ORG INFO</h4>
+            <p>Retrieve all organizations info.</p>
+        </div>
+    </a>
+
+    <!-- GET ALL ORG SNMP INFO -->
+    <a href="/get_all_org_snmp_page" style="text-decoration:none;">
+        <div class="card">
+            <div class="icon"><img src="{{ url_for('static', filename='snmp_icon.png') }}"></div>
+            <h4>GET ALL ORG SNMP INFO</h4>
+            <p>Retrieve SNMP settings for all organizations.</p>
         </div>
     </a>
 
@@ -55,36 +106,11 @@ GET Scripts
     cursor:pointer;
     transition: transform 0.2s;
 }
-
-.card:hover{
-    transform: translateY(-5px);
-}
-
-.card h4{
-    margin:0;
-    color:#4da6ff;
-    font-weight:normal;
-}
-
-.card p{
-    font-size:13px;
-    color:#444;
-    margin-top:10px;
-}
-
-.icon{
-    position:absolute;
-    top:10px;
-    right:10px;
-    width:24px;
-    height:24px;
-}
-
-.icon img{
-    width:100%;
-    height:100%;
-    object-fit:contain;
-}
+.card:hover{ transform: translateY(-5px); }
+.card h4{ margin:0; color:#4da6ff; font-weight:normal; }
+.card p{ font-size:13px; color:#444; margin-top:10px; }
+.icon{ position:absolute; top:10px; right:10px; width:24px; height:24px; }
+.icon img{ width:100%; height:100%; object-fit:contain; }
 </style>
 
 {% endblock %}
