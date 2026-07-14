@@ -1,0 +1,61 @@
+# Go to the project directory
+cd /home/megha/Automation_Tool/meraki_automation_tool
+
+# Activate the virtual environment
+source venv/bin/activate
+
+# Install required packages
+pip install -r requirements.txt
+# (or install packages individually if needed)
+
+# Test the application with Gunicorn
+/home/megha/Automation_Tool/meraki_automation_tool/venv/bin/python3 -m gunicorn --workers 2 --bind 0.0.0.0:5000 app:app
+
+# Create the systemd service
+sudo nano /etc/systemd/system/automation_tool.service
+
+# Reload systemd
+sudo systemctl daemon-reload
+
+# Enable the service on boot
+sudo systemctl enable automation_tool
+
+# Start the service
+sudo systemctl start automation_tool
+
+# Check service status
+sudo systemctl status automation_tool
+
+# View the service file
+sudo cat /etc/systemd/system/automation_tool.service
+
+# Check Gunicorn executable
+ls -l /home/megha/Automation_Tool/meraki_automation_tool/venv/bin/gunicorn
+
+# Check SELinux status
+getenforce
+
+# Temporarily disable SELinux (for testing)
+sudo setenforce 0
+
+# Restart the service
+sudo systemctl restart automation_tool
+
+# Verify the service is running
+sudo systemctl status automation_tool
+
+# Check open firewall ports
+sudo firewall-cmd --list-ports
+
+# Open port 5000 (if needed)
+sudo firewall-cmd --permanent --add-port=5000/tcp
+sudo firewall-cmd --reload
+
+# Edit PostgreSQL authentication
+sudo nano /var/lib/pgsql/data/pg_hba.conf
+
+# Restart PostgreSQL after editing pg_hba.conf
+sudo systemctl restart postgresql
+
+# Restart the Flask application
+sudo systemctl restart automation_tool

@@ -1,0 +1,440 @@
+# Flask & PostgreSQL Setup Report (RHEL 9)
+
+## Project Details
+
+**Project Directory**
+
+```
+/home/megha/Automation_Tool/meraki_automation_tool
+```
+
+---
+
+# 1. Python & Flask Setup
+
+### Navigate to the Project
+
+```bash
+cd /home/megha/Automation_Tool/meraki_automation_tool
+```
+
+### Check Python Version
+
+```bash
+python --version
+```
+
+### Install pip (if not available)
+
+```bash
+python -m ensurepip --default-pip
+```
+
+If `ensurepip` is unavailable:
+
+```bash
+sudo dnf install python3-pip
+```
+
+### Install Flask
+
+```bash
+python -m pip install flask
+```
+
+### Install PostgreSQL Driver
+
+```bash
+python -m pip install psycopg2-binary
+```
+
+---
+
+# 2. Running the Flask Application
+
+Start the Flask application:
+
+```bash
+python3 app.py
+```
+
+Modified Flask configuration:
+
+```python
+app.run(host="0.0.0.0", port=5000, debug=True)
+```
+
+This allows the application to be accessed from other machines on the network.
+
+---
+
+# 3. Installing PostgreSQL
+
+Install PostgreSQL Server and Client:
+
+```bash
+sudo dnf install postgresql-server postgresql
+```
+
+Initialize the database:
+
+```bash
+sudo postgresql-setup --initdb
+```
+
+Enable PostgreSQL service:
+
+```bash
+sudo systemctl enable postgresql
+```
+
+Start PostgreSQL:
+
+```bash
+sudo systemctl start postgresql
+```
+
+Verify service status:
+
+```bash
+sudo systemctl status postgresql
+```
+
+---
+
+# 4. PostgreSQL User Configuration
+
+Login to PostgreSQL:
+
+```bash
+sudo -u postgres psql
+```
+
+Set password for postgres user:
+
+```sql
+ALTER USER postgres WITH PASSWORD 'Dover@123';
+```
+
+Exit PostgreSQL:
+
+```sql
+exit
+```
+
+Verify PostgreSQL installation:
+
+```bash
+psql --version
+```
+
+---
+
+# 5. PostgreSQL Configuration
+
+## Verify Listening Address
+
+```bash
+sudo grep "^listen_addresses\|^#listen_addresses" /var/lib/pgsql/data/postgresql.conf
+```
+
+Edit configuration:
+
+```bash
+sudo vi /var/lib/pgsql/data/postgresql.conf
+```
+
+Change:
+
+```
+#listen_addresses = 'localhost'
+```
+
+to
+
+```
+listen_addresses = '*'
+```
+
+Restart PostgreSQL:
+
+```bash
+sudo systemctl restart postgresql
+```
+
+Verify PostgreSQL is listening:
+
+```bash
+sudo ss -tulnp | grep 5432
+```
+
+Expected Output:
+
+```
+0.0.0.0:5432
+```
+
+---
+
+# 6. PostgreSQL Authentication (pg_hba.conf)
+
+Open the authentication file:
+
+```bash
+sudo vi /var/lib/pgsql/data/pg_hba.conf
+```
+
+Change:
+
+```
+local   all   all                  peer
+host    all   all   127.0.0.1/32   ident
+host    all   all   ::1/128        ident
+```
+
+to
+
+```
+local   all   all                  md5
+host    all   all   127.0.0.1/32   md5
+host    all   all   ::1/128        md5
+```
+
+Allow remote client connection:
+
+```
+host    all   all   172.16.162.240/32   md5
+```
+
+Restart PostgreSQL:
+
+```bash
+sudo systemctl restart postgresql
+```
+
+Verify authentication configuration:
+
+```bash
+sudo grep -n "local\|127.0.0.1\|::1" /var/lib/pgsql/data/pg_hba.conf
+```
+
+---
+
+# 7. Firewall Configuration
+
+Check open ports:
+
+```bash
+sudo firewall-cmd --list-ports
+```
+
+Open PostgreSQL port:
+
+```bash
+sudo firewall-cmd --add-port=5432/tcp --permanent
+```
+
+Open Flask application port:
+
+```bash
+sudo firewall-cmd --add-port=5000/tcp --permanent
+```
+
+Reload firewall:
+
+```bash
+sudo firewall-cmd --reload
+```
+
+Verify:
+
+```bash
+sudo firewall-cmd --list-ports
+```
+
+Expected:
+
+```
+161/tcp
+162/tcp
+5000/tcp
+5432/tcp
+161/udp
+162/udp
+```
+
+---
+
+# 8. Flask Verification
+
+Run the application:
+
+```bash
+python3 app.py
+```
+
+Verify Flask is listening:
+
+```bash
+sudo ss -tulnp | grep 5000
+```
+
+Expected Output:
+
+```
+0.0.0.0:5000
+```
+
+Optional Local Test:
+
+```bash
+curl http://127.0.0.1:5000
+```
+
+---
+
+# 9. Database Connection Details
+
+Server IP:
+
+```
+172.16.208.28
+```
+
+Database Port:
+
+```
+5432
+```
+
+Database User:
+
+```
+postgres
+```
+
+Password:
+
+```
+Dover@123
+```
+
+---
+
+# 10. pgAdmin Configuration
+
+Register a new server with the following details:
+
+**General**
+
+```
+Name: PostgreSQL Server
+```
+
+**Connection**
+
+```
+Host: 172.16.208.28
+Port: 5432
+Maintenance Database: postgres
+Username: postgres
+Password: Dover@123
+```
+
+---
+
+# 11. Useful Commands
+
+Find PostgreSQL connection details in application:
+
+```bash
+grep -A 10 "psycopg2.connect" app.py
+```
+
+Locate database connection code:
+
+```bash
+grep -R "psycopg2.connect" .
+```
+
+Check PostgreSQL service:
+
+```bash
+sudo systemctl status postgresql
+```
+
+Check PostgreSQL listening port:
+
+```bash
+sudo ss -tulnp | grep 5432
+```
+
+Check Flask listening port:
+
+```bash
+sudo ss -tulnp | grep 5000
+```
+
+Check firewall ports:
+
+```bash
+sudo firewall-cmd --list-ports
+```
+
+Restart PostgreSQL:
+
+```bash
+sudo systemctl restart postgresql
+```
+
+Restart Flask:
+
+```bash
+python3 app.py
+```
+
+---
+
+# Summary of Configuration Changes
+
+### Flask
+
+```
+app.run(host="0.0.0.0", port=5000, debug=True)
+```
+
+### postgresql.conf
+
+Changed:
+
+```
+#listen_addresses = 'localhost'
+```
+
+to
+
+```
+listen_addresses = '*'
+```
+
+### pg_hba.conf
+
+Changed:
+
+```
+peer  → md5
+ident → md5
+```
+
+Added remote access rule:
+
+```
+host    all    all    172.16.162.240/32    md5
+```
+
+### Firewall
+
+Opened:
+
+* 5000/tcp (Flask Application)
+* 5432/tcp (PostgreSQL Database)

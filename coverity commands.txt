@@ -1,0 +1,9 @@
+C:\Users\10091062\OneDrive - Dover Corporation\Desktop\Automation_Tool\meraki_automation_tool>
+
+coverity capture --dir idir --source-dir "C:\Users\10091062\OneDrive - Dover Corporation\Desktop\Automation_Tool"
+coverity capture --dir idir
+
+cov-analyze --dir idir --all --security --webapp-security --android-security --disable-fb -en USE_AFTER_FREE -en UNCAUGHT_EXCEPT -en HARDCODED_CREDENTIALS -en RISKY_CRYPTO -en LOCK_INVERSION -en WEAK_PASSWORD_HASH -en INSECURE_COOKIE -en UNLOCKED_ACCESS -en UNENCRYPTED_SENSITIVE_DATA -en ATOMICITY -en WEAK_GUARD -en AUDIT.SPECULATIVE_EXECUTION_DATA_LEAK -en DC.STRING_BUFFER -en ENUM_AS_BOOLEAN -en INTEGER_OVERFLOW -en MIXED_ENUMS -en FLOATING_POINT_EQUALITY -en REVERSE_OVERRUN -en COM.BSTR.ALLOC -en COM.BSTR.BAD_COMPARE -en COM.BSTR.NE_NON_BSTR -en ODR_VIOLATION -en COM.ADDROF_LEAK -en INEFFECTIVE_MOVE -en VCALL_IN_CTOR_DTOR -en EXPLICIT_THIS_EXPECTED -en ORM_LOST_UPDATE -en UNINIT_NONNULL -en INSECURE_DIRECT_OBJECT_REFERENCE -en UNESCAPED_HTML
+
+
+cov-commit-defects --url https://dc-app.dovertech.co.in --dir idir --stream network-automation-tool --auth-key-file "C:\Users\10091062\OneDrive - Dover Corporation\Desktop\DOVER\Miscellaneous\auth-key.txt"

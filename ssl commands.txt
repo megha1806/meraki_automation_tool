@@ -1,0 +1,254 @@
+1. Uploaded the SSL Certificate
+
+Files received:
+
+netopsautomation.dover-global.net-7-9-2031.pfx
+pass.txt
+
+Location:
+
+/home/megha/Automation_Tool/ssl
+
+Purpose:
+
+The .pfx file contains the SSL certificate and private key.
+The password protects the .pfx file.
+2. Extracted the Certificate and Private Key
+
+Since the .pfx used an older encryption algorithm (RC2), OpenSSL 3 required the -legacy option.
+
+Extract the certificate
+openssl pkcs12 -legacy \
+-in netopsautomation.dover-global.net-7-9-2031.pfx \
+-clcerts \
+-nokeys \
+-out server.crt
+
+Purpose:
+
+Extracts only the public certificate.
+Extract the private key
+openssl pkcs12 -legacy \
+-in netopsautomation.dover-global.net-7-9-2031.pfx \
+-nocerts \
+-nodes \
+-out server.key
+
+Purpose:
+
+Extracts the private key used during SSL handshakes.
+3. Verified Gunicorn
+
+We checked how your application was running.
+
+ps -ef | grep gunicorn
+
+Output showed:
+
+Gunicorn
+↓
+Listening on port 5000
+
+Meaning your Flask application was already running correctly.
+
+4. Located the systemd Service
+
+We found:
+
+/etc/systemd/system/automation_tool.service
+
+Inside it:
+
+ExecStart=/home/megha/Automation_Tool/meraki_automation_tool/venv/bin/python3 \
+-m gunicorn --workers 2 --bind 0.0.0.0:5000 app:app
+
+Purpose:
+
+Confirms Gunicorn is managed by systemd.
+We left it unchanged.
+5. Installed Nginx
+sudo dnf install nginx
+
+Purpose:
+
+Nginx acts as a reverse proxy.
+Handles HTTPS.
+Forwards requests to Gunicorn.
+6. Enabled and Started Nginx
+sudo systemctl enable nginx
+
+Purpose:
+
+Starts Nginx automatically after reboot.
+sudo systemctl start nginx
+
+Purpose:
+
+Starts Nginx immediately.
+7. Created SSL Directory
+sudo mkdir -p /etc/nginx/ssl
+
+Purpose:
+
+Standard place to store certificates.
+8. Copied Certificate Files
+sudo cp server.crt /etc/nginx/ssl/
+sudo cp server.key /etc/nginx/ssl/
+
+Purpose:
+
+Makes them accessible to Nginx.
+9. Secured Permissions
+sudo chmod 600 /etc/nginx/ssl/server.key
+
+Purpose:
+
+Only root can read the private key.
+sudo chmod 644 /etc/nginx/ssl/server.crt
+
+Purpose:
+
+Certificate can be read by Nginx.
+10. Created the Nginx Reverse Proxy
+
+File:
+
+/etc/nginx/conf.d/automation_tool.conf
+
+Configuration:
+
+server {
+    listen 80;
+    server_name netopsautomation.dover-global.net;
+
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name netopsautomation.dover-global.net;
+
+    ssl_certificate     /etc/nginx/ssl/server.crt;
+    ssl_certificate_key /etc/nginx/ssl/server.key;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    location / {
+        proxy_pass http://127.0.0.1:5000;
+
+        proxy_http_version 1.1;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+}
+What each section does
+HTTP Server
+listen 80;
+
+Listens on HTTP.
+
+return 301 https://$host$request_uri;
+
+Redirects every HTTP request to HTTPS.
+
+Example:
+
+http://netopsautomation.dover-global.net
+
+becomes
+
+https://netopsautomation.dover-global.net
+HTTPS Server
+listen 443 ssl;
+
+Listens securely on port 443.
+
+ssl_certificate
+ssl_certificate_key
+
+Loads the SSL certificate and private key.
+
+Proxy
+proxy_pass http://127.0.0.1:5000;
+
+Sends traffic to Gunicorn.
+
+Browser never talks to Gunicorn directly.
+
+Headers
+proxy_set_header Host $host;
+
+Preserves the original hostname.
+
+proxy_set_header X-Real-IP $remote_addr;
+
+Lets Flask know the client's IP.
+
+proxy_set_header X-Forwarded-Proto https;
+
+Tells Flask the original request used HTTPS.
+
+11. Tested Nginx
+sudo nginx -t
+
+Purpose:
+
+Validates configuration syntax before reloading.
+12. Reloaded Nginx
+sudo systemctl reload nginx
+
+Purpose:
+
+Applies configuration changes without downtime.
+13. Opened Firewall Ports
+sudo firewall-cmd --permanent --add-service=http
+
+Allows port 80.
+
+sudo firewall-cmd --permanent --add-service=https
+
+Allows port 443.
+
+sudo firewall-cmd --reload
+
+Applies firewall changes.
+
+Final Architecture
+
+Previously:
+
+Browser
+    │
+HTTP :5000
+    │
+Gunicorn
+    │
+Flask
+
+Now:
+
+                Browser
+                   │
+        https://netopsautomation.dover-global.net
+                   │
+               Port 443
+                   │
+                Nginx
+        (SSL Termination)
+                   │
+      Reverse Proxy to localhost:5000
+                   │
+               Gunicorn
+                   │
+                Flask App
+Why this setup is preferred
+🔒 SSL/TLS is handled by Nginx.
+🚀 Gunicorn only focuses on serving your Flask application.
+🔁 HTTP automatically redirects to HTTPS.
+🛡️ Better security and easier certificate management.
+📈 This is the standard production deployment pattern for Flask applications.
+
+This is a robust, production-style deployment that aligns with common enterprise practices. Great job getting it all working!
