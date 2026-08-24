@@ -1,0 +1,67 @@
+-- Hardware Hierarchy
+CREATE TABLE Vendor (
+    id SERIAL PRIMARY KEY,
+    name TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE MachineType (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    vendor_id INTEGER REFERENCES Vendor(id),
+    UNIQUE(name, vendor_id)
+);
+
+CREATE TABLE Model (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    machine_type_id INTEGER REFERENCES MachineType(id),
+    UNIQUE(name, machine_type_id)
+);
+
+-- Organizational & Location Hierarchy
+CREATE TABLE Segment (
+    id SERIAL PRIMARY KEY,
+    name TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE OperatingCompany (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    segment_id INTEGER REFERENCES Segment(id),
+    UNIQUE(name, segment_id)
+);
+
+CREATE TABLE Location (
+    id SERIAL PRIMARY KEY,
+    country TEXT,
+    state TEXT,
+    city TEXT,
+    op_company_id INTEGER REFERENCES OperatingCompany(id),
+    UNIQUE(country, state, city, op_company_id)
+);
+
+-- Support Contracts
+CREATE TABLE SupportContract (
+    id SERIAL PRIMARY KEY,
+    provider TEXT,
+    contract_name TEXT,
+    sla TEXT,
+    phone_web TEXT,
+    UNIQUE(provider, contract_name, sla)
+);
+
+-- Core Network Devices
+CREATE TABLE NetworkDevice (
+    id SERIAL PRIMARY KEY,
+    node_name TEXT,
+    ip_address TEXT,
+    node_type TEXT,
+    ios_version TEXT,
+    serial_number TEXT,
+    service_tag TEXT,
+    status TEXT,
+    support_term_end_date DATE,
+    model_id INTEGER REFERENCES Model(id),
+    location_id INTEGER REFERENCES Location(id),
+    support_contract_id INTEGER REFERENCES SupportContract(id)
+);
